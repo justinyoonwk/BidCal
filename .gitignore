@@ -1,0 +1,35 @@
+# secrets
+.env
+*.env
+
+# data, intermediate files, checkpoints
+data/
+warehouse/
+checkpoints/
+models/
+*.parquet
+*.npy
+*.npz
+*.zip
+*.7z
+*.gz
+*.bz2
+*.tar
+*.h5
+*.keras
+*.onnx
+*.savedmodel/
+spark-warehouse/
+metastore_db/
+derby.log
+
+# logs (large raw logs); summarized results are committed
+logs/*.log
+logs/tb/
+
+# python
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+.venv/
