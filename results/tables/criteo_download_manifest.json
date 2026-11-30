@@ -1,0 +1,104 @@
+{
+ "source": "criteo/CriteoClickLogs",
+ "days": {
+  "2015-02-15": {
+   "day_index": 0,
+   "n_parts_available": 250,
+   "chosen": [
+    "data/day=2015-02-15/part-00015-99c339d5-fbac-4110-9dcf-75453a61a5c1.c000.snappy.parquet",
+    "data/day=2015-02-15/part-00736-99c339d5-fbac-4110-9dcf-75453a61a5c1.c000.snappy.parquet",
+    "data/day=2015-02-15/part-01458-99c339d5-fbac-4110-9dcf-75453a61a5c1.c000.snappy.parquet",
+    "data/day=2015-02-15/part-02376-99c339d5-fbac-4110-9dcf-75453a61a5c1.c000.snappy.parquet",
+    "data/day=2015-02-15/part-03171-99c339d5-fbac-4110-9dcf-75453a61a5c1.c000.snappy.parquet",
+    "data/day=2015-02-15/part-03819-99c339d5-fbac-4110-9dcf-75453a61a5c1.c000.snappy.parquet",
+    "data/day=2015-02-15/part-04646-99c339d5-fbac-4110-9dcf-75453a61a5c1.c000.snappy.parquet",
+    "data/day=2015-02-15/part-05517-99c339d5-fbac-4110-9dcf-75453a61a5c1.c000.snappy.parquet"
+   ]
+  },
+  "2015-02-16": {
+   "day_index": 1,
+   "n_parts_available": 255,
+   "chosen": [
+    "data/day=2015-02-16/part-00053-99c339d5-fbac-4110-9dcf-75453a61a5c1.c000.snappy.parquet",
+    "data/day=2015-02-16/part-00820-99c339d5-fbac-4110-9dcf-75453a61a5c1.c000.snappy.parquet",
+    "data/day=2015-02-16/part-01781-99c339d5-fbac-4110-9dcf-75453a61a5c1.c000.snappy.parquet",
+    "data/day=2015-02-16/part-02499-99c339d5-fbac-4110-9dcf-75453a61a5c1.c000.snappy.parquet",
+    "data/day=2015-02-16/part-03275-99c339d5-fbac-4110-9dcf-75453a61a5c1.c000.snappy.parquet",
+    "data/day=2015-02-16/part-03755-99c339d5-fbac-4110-9dcf-75453a61a5c1.c000.snappy.parquet",
+    "data/day=2015-02-16/part-04454-99c339d5-fbac-4110-9dcf-75453a61a5c1.c000.snappy.parquet",
+    "data/day=2015-02-16/part-05374-99c339d5-fbac-4110-9dcf-75453a61a5c1.c000.snappy.parquet"
+   ]
+  },
+  "2015-02-17": {
+   "day_index": 2,
+   "n_parts_available": 251,
+   "chosen": [
+    "data/day=2015-02-17/part-00029-99c339d5-fbac-4110-9dcf-75453a61a5c1.c000.snappy.parquet",
+    "data/day=2015-02-17/part-00846-99c339d5-fbac-4110-9dcf-75453a61a5c1.c000.snappy.parquet",
+    "data/day=2015-02-17/part-01403-99c339d5-fbac-4110-9dcf-75453a61a5c1.c000.snappy.parquet",
+    "data/day=2015-02-17/part-02279-99c339d5-fbac-4110-9dcf-75453a61a5c1.c000.snappy.parquet",
+    "data/day=2015-02-17/part-03085-99c339d5-fbac-4110-9dcf-75453a61a5c1.c000.snappy.parquet",
+    "data/day=2015-02-17/part-03773-99c339d5-fbac-4110-9dcf-75453a61a5c1.c000.snappy.parquet",
+    "data/day=2015-02-17/part-04482-99c339d5-fbac-4110-9dcf-75453a61a5c1.c000.snappy.parquet",
+    "data/day=2015-02-17/part-05419-99c339d5-fbac-4110-9dcf-75453a61a5c1.c000.snappy.parquet"
+   ]
+  },
+  "2015-02-18": {
+   "day_index": 3,
+   "n_parts_available": 253,
+   "chosen": [
+    "data/day=2015-02-18/part-00017-99c339d5-fbac-4110-9dcf-75453a61a5c1.c000.snappy.parquet",
+    "data/day=2015-02-18/part-00770-99c339d5-fbac-4110-9dcf-75453a61a5c1.c000.snappy.parquet",
+    "data/day=2015-02-18/part-01665-99c339d5-fbac-4110-9dcf-75453a61a5c1.c000.snappy.parquet",
+    "data/day=2015-02-18/part-02503-99c339d5-fbac-4110-9dcf-75453a61a5c1.c000.snappy.parquet",
+    "data/day=2015-02-18/part-03106-99c339d5-fbac-4110-9dcf-75453a61a5c1.c000.snappy.parquet",
+    "data/day=2015-02-18/part-03956-99c339d5-fbac-4110-9dcf-75453a61a5c1.c000.snappy.parquet",
+    "data/day=2015-02-18/part-04757-99c339d5-fbac-4110-9dcf-75453a61a5c1.c000.snappy.parquet",
+    "data/day=2015-02-18/part-05468-99c339d5-fbac-4110-9dcf-75453a61a5c1.c000.snappy.parquet"
+   ]
+  },
+  "2015-02-19": {
+   "day_index": 4,
+   "n_parts_available": 252,
+   "chosen": [
+    "data/day=2015-02-19/part-00029-99c339d5-fbac-4110-9dcf-75453a61a5c1.c000.snappy.parquet",
+    "data/day=2015-02-19/part-00783-99c339d5-fbac-4110-9dcf-75453a61a5c1.c000.snappy.parquet",
+    "data/day=2015-02-19/part-01624-99c339d5-fbac-4110-9dcf-75453a61a5c1.c000.snappy.parquet",
+    "data/day=2015-02-19/part-02393-99c339d5-fbac-4110-9dcf-75453a61a5c1.c000.snappy.parquet",
+    "data/day=2015-02-19/part-03056-99c339d5-fbac-4110-9dcf-75453a61a5c1.c000.snappy.parquet",
+    "data/day=2015-02-19/part-03997-99c339d5-fbac-4110-9dcf-75453a61a5c1.c000.snappy.parquet",
+    "data/day=2015-02-19/part-04559-99c339d5-fbac-4110-9dcf-75453a61a5c1.c000.snappy.parquet",
+    "data/day=2015-02-19/part-05285-99c339d5-fbac-4110-9dcf-75453a61a5c1.c000.snappy.parquet"
+   ]
+  },
+  "2015-02-20": {
+   "day_index": 5,
+   "n_parts_available": 246,
+   "chosen": [
+    "data/day=2015-02-20/part-00003-99c339d5-fbac-4110-9dcf-75453a61a5c1.c000.snappy.parquet",
+    "data/day=2015-02-20/part-01021-99c339d5-fbac-4110-9dcf-75453a61a5c1.c000.snappy.parquet",
+    "data/day=2015-02-20/part-01750-99c339d5-fbac-4110-9dcf-75453a61a5c1.c000.snappy.parquet",
+    "data/day=2015-02-20/part-02563-99c339d5-fbac-4110-9dcf-75453a61a5c1.c000.snappy.parquet",
+    "data/day=2015-02-20/part-03259-99c339d5-fbac-4110-9dcf-75453a61a5c1.c000.snappy.parquet",
+    "data/day=2015-02-20/part-03867-99c339d5-fbac-4110-9dcf-75453a61a5c1.c000.snappy.parquet",
+    "data/day=2015-02-20/part-04612-99c339d5-fbac-4110-9dcf-75453a61a5c1.c000.snappy.parquet",
+    "data/day=2015-02-20/part-05425-99c339d5-fbac-4110-9dcf-75453a61a5c1.c000.snappy.parquet"
+   ]
+  },
+  "2015-02-21": {
+   "day_index": 6,
+   "n_parts_available": 253,
+   "chosen": [
+    "data/day=2015-02-21/part-00009-99c339d5-fbac-4110-9dcf-75453a61a5c1.c000.snappy.parquet",
+    "data/day=2015-02-21/part-00602-99c339d5-fbac-4110-9dcf-75453a61a5c1.c000.snappy.parquet",
+    "data/day=2015-02-21/part-01503-99c339d5-fbac-4110-9dcf-75453a61a5c1.c000.snappy.parquet",
+    "data/day=2015-02-21/part-02239-99c339d5-fbac-4110-9dcf-75453a61a5c1.c000.snappy.parquet",
+    "data/day=2015-02-21/part-03125-99c339d5-fbac-4110-9dcf-75453a61a5c1.c000.snappy.parquet",
+    "data/day=2015-02-21/part-03789-99c339d5-fbac-4110-9dcf-75453a61a5c1.c000.snappy.parquet",
+    "data/day=2015-02-21/part-04554-99c339d5-fbac-4110-9dcf-75453a61a5c1.c000.snappy.parquet",
+    "data/day=2015-02-21/part-05340-99c339d5-fbac-4110-9dcf-75453a61a5c1.c000.snappy.parquet"
+   ]
+  }
+ },
+ "parts_per_day": 8
+}

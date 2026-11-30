@@ -1,0 +1,15 @@
+{
+ "spark_rows": 71615,
+ "beam_rows": 71615,
+ "joined": 71615,
+ "label_mismatch": 0,
+ "id_mismatch_total": 0,
+ "id_mismatch_by_field": {},
+ "dense_max_abs_diff": 0.0,
+ "rows_fully_equal": 71615,
+ "sample": "day 6, pmod(row_key,100)==0",
+ "spark_seconds": 19.8,
+ "beam_seconds": 8.0,
+ "beam_rows_per_sec": 8934.7,
+ "date": "2026-12-01 00:03"
+}

@@ -39,6 +39,7 @@ def stage_ingest(spark):
     spark.sql("CREATE NAMESPACE IF NOT EXISTS local.bidcal")
     (df.writeTo(RAW_TABLE).partitionedBy(F.col("day"))
      .tableProperty("write.spark.fanout.enabled", "true")
+     .tableProperty("write.distribution-mode", "none")
      .tableProperty("write.parquet.compression-codec", "zstd")
      .createOrReplace())
     rows = spark.table(RAW_TABLE).count()
@@ -71,6 +72,7 @@ def stage_features(spark):
     feats = transform(raw, vocab)
     (feats.writeTo(FEAT_TABLE).partitionedBy(F.col("day"))
      .tableProperty("write.spark.fanout.enabled", "true")
+     .tableProperty("write.distribution-mode", "none")
      .tableProperty("write.parquet.compression-codec", "zstd")
      .createOrReplace())
     return {"rows": spark.table(FEAT_TABLE).count()}

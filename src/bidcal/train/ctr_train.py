@@ -51,13 +51,19 @@ class Trainer:
         import tensorflow as tf
         from bidcal.models import ctr as C
         self.tf, self.args = tf, args
+        for g in tf.config.list_physical_devices("GPU"):
+            try:
+                tf.config.experimental.set_memory_growth(g, True)
+            except RuntimeError:
+                pass
         tf.keras.utils.set_random_seed(args.seed)
         self.model = C.build(args.model, field_dims, n_dense, dim=args.dim,
                              n_cross=args.n_cross, hidden=tuple(args.hidden), l2=args.l2,
                              dropout=args.dropout)
         self.loss_fn = C.make_loss(args.loss, pos_weight=args.pos_weight, gamma=args.gamma,
                                    alpha=args.alpha)
-        self.opt = tf.keras.optimizers.Adam(learning_rate=args.lr)
+        # legacy Adam: the TF 2.15 Keras Adam (jit_compile) recompiles per step on sparse grads
+        self.opt = tf.keras.optimizers.legacy.Adam(learning_rate=args.lr)
         self.n_dense = n_dense
 
         @tf.function(reduce_retracing=True)
@@ -77,36 +83,31 @@ class Trainer:
 
         self.train_step, self.predict_step = train_step, predict_step
 
-    def dataset(self, split, idx, batch, seed):
-        tf = self.tf
-        rng = np.random.default_rng(seed)
-        perm = idx[rng.permutation(len(idx))]
-        n_batches = len(perm) // batch  # drop remainder
+    def fit(self, split, idx, epochs=1, log_every=1000, epoch_offset=0):
+        """Plain Python loop; each batch is gathered from host numpy arrays.
 
-        def gen():
-            for b in range(n_batches):
-                j = np.sort(perm[b * batch:(b + 1) * batch])
-                yield split.ids[j], split.dense[j], split.y[j]
-
-        sig = (tf.TensorSpec([batch, split.ids.shape[1]], tf.int32),
-               tf.TensorSpec([batch, split.dense.shape[1]], tf.float32),
-               tf.TensorSpec([batch], tf.float32))
-        return tf.data.Dataset.from_generator(gen, output_signature=sig).prefetch(16), n_batches
-
-    def fit(self, split, idx, epochs=1, log_every=1000):
+        Measured on real batches (DCN-v2, batch 4096, RTX 3090): tf.data.from_generator
+        54k samples/s; GPU-resident int32 ids 33k (TF keeps int32 GPU tensors in host memory);
+        new Keras Adam (jit_compile=True) recompiles each step because the number of unique
+        embedding rows changes (~70 ms/step); legacy Adam with this loop 13.6 ms/step.
+        """
         a = self.args
+        log_every = int(getattr(a, "log_every", log_every))
         n_seen, t_train, step, losses = 0, 0.0, 0, []
         for ep in range(epochs):
-            ds, nb = self.dataset(split, idx, a.batch, a.seed * 100 + ep)
+            rng = np.random.default_rng(a.seed * 100 + ep + epoch_offset)
+            perm = idx[rng.permutation(len(idx))]
+            nb = len(perm) // a.batch  # drop remainder
             t0 = time.time()
-            for ids, dense, y in ds:
-                loss = self.train_step(ids, dense, y)
+            for b in range(nb):
+                j = np.sort(perm[b * a.batch:(b + 1) * a.batch])
+                loss = self.train_step(split.ids[j], split.dense[j], split.y[j])
                 step += 1
                 if step % log_every == 0:
                     losses.append(float(loss))
                     print(f"  ep{ep} step {step}/{nb * epochs} loss {float(loss):.5f} "
-                          f"{(step - ep * nb) * a.batch / (time.time() - t0):.0f} samples/s",
-                          flush=True)
+                          f"{(b + 1) * a.batch / (time.time() - t0):.0f} samples/s", flush=True)
+            float(loss)  # wait for the last step
             t_train += time.time() - t0
             n_seen += nb * a.batch
         return {"train_seconds": round(t_train, 1), "train_samples": int(n_seen),
@@ -147,6 +148,7 @@ def parse(argv=None):
     ap.add_argument("--save-model", default=None)
     ap.add_argument("--no-dense", action="store_true")
     ap.add_argument("--n-boot", type=int, default=0)
+    ap.add_argument("--log-every", type=int, default=1000)
     return ap.parse_args(argv)
 
 

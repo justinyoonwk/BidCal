@@ -4,7 +4,7 @@
   "cores": 12,
   "host": "DESKTOP-E0IJEHO",
   "platform": "Linux-6.18.40.1-microsoft-standard-WSL2-x86_64-with-glibc2.31",
-  "date": "2026-11-30 23:42"
+  "date": "2026-11-30 23:55"
  },
  "ingest": {
   "rows": 42285050,
@@ -53,5 +53,46 @@
   },
   "seconds": 45.1,
   "rows_per_sec": 658567.2
+ },
+ "features": {
+  "rows": 42285050,
+  "seconds": 235.7,
+  "rows_per_sec": 179401.8
+ },
+ "export": {
+  "rows": 42285050,
+  "snapshot_id": 2809899979622304773,
+  "per_day": {
+   "0": {
+    "rows": 6884750,
+    "ctr": 0.03204
+   },
+   "1": {
+    "rows": 6237735,
+    "ctr": 0.03199
+   },
+   "2": {
+    "rows": 6150928,
+    "ctr": 0.0319
+   },
+   "3": {
+    "rows": 5660506,
+    "ctr": 0.03198
+   },
+   "4": {
+    "rows": 4756396,
+    "ctr": 0.03458
+   },
+   "5": {
+    "rows": 5390663,
+    "ctr": 0.03398
+   },
+   "6": {
+    "rows": 7204072,
+    "ctr": 0.03164
+   }
+  },
+  "seconds": 1.3,
+  "rows_per_sec": 33565851.6
  }
 }
