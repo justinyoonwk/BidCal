@@ -1,0 +1,24 @@
+base model,calibration,AUC,logloss,ECE,calib (pred/actual)
+DeepFM BCE,none,0.7797,0.12291,"0.00483 [0.00468, 0.00490]",0.847
+DeepFM BCE,platt,0.7797,0.12244,"0.00181 [0.00174, 0.00196]",1.057
+DeepFM BCE,temperature,0.7797,0.12244,"0.00183 [0.00176, 0.00198]",1.058
+DeepFM BCE,isotonic,0.7797,0.12244,"0.00181 [0.00174, 0.00196]",1.057
+"DeepFM BCE, neg rate 0.1 (uncorrected)",none,0.7773,0.27663,"0.17506 [0.17497, 0.17523]",6.533
+"DeepFM BCE, neg rate 0.1 (uncorrected)",downsample formula,0.7773,0.12285,"0.00069 [0.00065, 0.00083]",1.021
+"DeepFM BCE, neg rate 0.1 (uncorrected)",platt,0.7773,0.12291,"0.00192 [0.00185, 0.00206]",1.061
+"DeepFM BCE, neg rate 0.1 (uncorrected)",temperature,0.7773,0.21098,"0.08581 [0.08572, 0.08596]",3.655
+"DeepFM BCE, neg rate 0.1 (uncorrected)",isotonic,0.7773,0.12293,"0.00192 [0.00185, 0.00206]",1.061
+DeepFM weighted BCE (pos x5),none,0.7800,0.18016,"0.08978 [0.08968, 0.08994]",3.838
+DeepFM weighted BCE (pos x5),downsample formula,0.7800,0.12234,"0.00062 [0.00050, 0.00070]",0.980
+DeepFM weighted BCE (pos x5),platt,0.7800,0.12240,"0.00183 [0.00176, 0.00199]",1.058
+DeepFM weighted BCE (pos x5),temperature,0.7800,0.13936,"0.02921 [0.02913, 0.02932]",1.754
+DeepFM weighted BCE (pos x5),isotonic,0.7800,0.12240,"0.00183 [0.00176, 0.00198]",1.058
+DeepFM weighted BCE (pos x30),none,0.7796,0.54397,"0.35008 [0.34996, 0.35028]",12.065
+DeepFM weighted BCE (pos x30),downsample formula,0.7796,0.12253,"0.00124 [0.00116, 0.00134]",0.963
+DeepFM weighted BCE (pos x30),platt,0.7796,0.12256,"0.00187 [0.00179, 0.00202]",1.059
+DeepFM weighted BCE (pos x30),temperature,0.7796,0.54248,"0.34191 [0.34179, 0.34212]",11.807
+DeepFM weighted BCE (pos x30),isotonic,0.7795,0.12256,"0.00187 [0.00180, 0.00202]",1.059
+DeepFM focal (gamma 2),none,0.7790,0.24650,"0.15722 [0.15714, 0.15738]",5.969
+DeepFM focal (gamma 2),platt,0.7790,0.12258,"0.00186 [0.00179, 0.00201]",1.059
+DeepFM focal (gamma 2),temperature,0.7790,0.12258,"0.00193 [0.00186, 0.00208]",1.061
+DeepFM focal (gamma 2),isotonic,0.7790,0.12258,"0.00185 [0.00178, 0.00201]",1.059

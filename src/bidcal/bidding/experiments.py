@@ -82,7 +82,7 @@ def strategy_table(p_valid, p_test, valid, test, train_df, avg_ctr, budget_ratio
 def injection_table(p_test, test, seg_mask, avg_ctr, base, budget, slot, share):
     tprice, tclick = test.payprice.values.astype(float), test.click.values
     cases = {"calibrated (none)": p_test}
-    for s in (0.5, 0.8, 1.2, 1.5, 2.0):
+    for s in (0.25, 0.5, 0.67, 0.8, 1.25, 1.5, 2.0, 4.0):
         cases[f"global x{s}"] = np.clip(p_test * s, 0, 1)
     for hi, lo in ((1.5, 1 / 1.5), (2.0, 0.5)):
         f = np.where(seg_mask, hi, lo)
@@ -175,16 +175,31 @@ def main():
     print(json.dumps(summary), flush=True)
 
     models = {}
+    cache = paths.DATA / "preds" / tag
+    cache.mkdir(parents=True, exist_ok=True)
     for name in ("lr", "deepfm"):
-        tr, info = train_ctr(train, valid, name, seed=args.seed)
-        pv, pt = tr.predict(valid), tr.predict(test)
+        if (cache / f"{name}_info.json").exists():  # reuse predictions of an earlier run
+            pv, pt = np.load(cache / f"{name}_valid.npy"), np.load(cache / f"{name}_test.npy")
+            info = json.loads((cache / f"{name}_info.json").read_text())
+        else:
+            tr, info = train_ctr(train, valid, name, seed=args.seed)
+            pv, pt = tr.predict(valid), tr.predict(test)
+            np.save(cache / f"{name}_valid.npy", pv)
+            np.save(cache / f"{name}_test.npy", pt)
+            (cache / f"{name}_info.json").write_text(json.dumps(info, default=float))
         models[name] = (pv, pt, info)
         summary[f"ctr_{name}"] = {"train_info": info,
                                   "valid": M.evaluate(valid.y, pv), "test": M.evaluate(test.y, pt)}
         print(name, json.dumps(summary[f"ctr_{name}"]["test"]), flush=True)
     chosen = min(models, key=lambda k: models[k][2]["valid_logloss"])
     summary["chosen_model"] = chosen
-    p_valid, p_test = models[chosen][0], models[chosen][1]
+    # Bidding uses Platt-calibrated pCTR (fitted on the valid day) so that the reference point
+    # of the error-injection experiment is a calibrated model, not the raw network output.
+    from bidcal.calibration.methods import Platt
+    platt = Platt().fit(models[chosen][0], valid.y)
+    p_valid, p_test = platt(models[chosen][0]), platt(models[chosen][1])
+    summary["bid_pctr_test"] = M.evaluate(test.y, p_test)
+    summary["bid_pctr_valid"] = M.evaluate(valid.y, p_valid)
     avg_ctr = float(train.y.mean())
 
     strat, tuned, (slot, share) = strategy_table(p_valid, p_test, valid_df, test_df, train_df,
@@ -202,6 +217,11 @@ def main():
         tb = r * test_df.payprice.values.sum() / 1000
         t = injection_table(p_test, test_df, seg, avg_ctr, tuned[r]["linear_base"], tb, slot, share)
         t.insert(0, "budget", f"1/{int(round(1 / r))}")
+        # hindsight reference: best static linear base on the test period itself (not usable live)
+        ob, orr = A.tune(range(2, 800, 4), lambda b: b * p_test / avg_ctr,
+                         test_df.payprice.values.astype(float), test_df.click.values, tb)
+        summary.setdefault("oracle_linear", {})[f"1/{int(round(1 / r))}"] = {
+            "base": ob, "valid_tuned_base": tuned[r]["linear_base"], **orr.as_dict()}
         inj_tables.append(t)
     inj = pd.concat(inj_tables)
     inj.to_csv(out / "injection.csv", index=False)

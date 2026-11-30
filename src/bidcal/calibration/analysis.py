@@ -78,7 +78,7 @@ def downsampling_table(y_test):
     return "\n".join(lines) + "\n", df
 
 
-def calibrator_table(y_valid, y_test):
+def calibrator_table(y_valid, y_test, n_boot=50):
     """Fit each calibrator on valid, evaluate on test, for several base predictors."""
     bases = {"DeepFM BCE": ("p2_main_deepfm", None),
              "DeepFM BCE, neg rate 0.1 (uncorrected)": ("p3_ds_0.1", 0.1),
@@ -96,8 +96,11 @@ def calibrator_table(y_valid, y_test):
             variants["downsample formula"] = CM.downsample_correct(pt, rate)
         for mname, cls in CM.METHODS.items():
             variants[mname] = cls().fit(pv, y_valid)(pt)
-        boot = M.bootstrap(y_test, variants, n_boot=50, seed=1)
+        boot = M.bootstrap(y_test, variants, n_boot=n_boot, seed=1) if n_boot else None
         for vname, p in variants.items():
+            if boot is None:
+                curves[(name, vname)] = M.reliability(y_test, p, n_bins=20)
+                continue
             b = boot[vname]
             e = b["point"]
             rows.append({"base model": name, "calibration": vname,
@@ -157,16 +160,27 @@ def raw_value_map(field):
     return out
 
 
+def load_cols(day, fields):
+    """[n, len(fields)] int32 ids for categorical fields, rows in the same order as load_day."""
+    files = D.manifest()["days"][str(day)]["files"]
+    cols = [f"f{len(S.NUM_FIELDS) + S.CAT_FIELDS.index(f)}" for f in fields]
+    ts = [pq.read_table(p, columns=["row_key"] + cols) for p in files]
+    order = np.argsort(np.concatenate([t.column("row_key").to_numpy() for t in ts]), kind="stable")
+    return np.stack([np.concatenate([t.column(c).to_numpy() for t in ts])[order] for c in cols], 1)
+
+
 def segment_table(y_valid, y_test, top_k=5, min_n=20000):
     pv, pt = load_pred("p2_main_deepfm", 0, "valid"), load_pred("p2_main_deepfm", 0, "test")
     platt = CM.Platt().fit(pv, y_valid)
     pt_global = platt(pt)
-    valid_ids = D.load_day(D.VALID_DAY, dense=False).ids
-    test_ids = D.load_day(D.TEST_DAY, dense=False).ids
     fields = ["C6", "C9", "C13", "C14", "C16", "C17", "C19", "C20", "C25", "C26"]
+    # read only the 10 needed id columns (full 39-column loads of two days, run next to a GPU
+    # job, contributed to a WSL VM crash from memory pressure)
+    valid_ids = load_cols(D.VALID_DAY, fields)
+    test_ids = load_cols(D.TEST_DAY, fields)
     rows = []
     for f in fields:
-        j = len(S.NUM_FIELDS) + S.CAT_FIELDS.index(f)
+        j = fields.index(f)
         vmap = raw_value_map(f)
         vals, cnt = np.unique(test_ids[:, j], return_counts=True)
         for v in vals[np.argsort(-cnt)][:top_k]:
@@ -204,8 +218,13 @@ def main():
     ds_md, _ = downsampling_table(y_test)
     md += ["## Negative downsampling (mean ± std over seeds)\n",
            "corrected = q = p / (p + (1 - p) / w)\n", ds_md]
-    cal, curves = calibrator_table(y_valid, y_test)
-    cal.to_csv(OUT / "p3_calibrators.csv", index=False)
+    if (OUT / "p3_calibrators.csv").exists() and (OUT / "p3_calibrators.csv").stat().st_size > 0:
+        # bootstrap table already computed; only rebuild the reliability curves
+        _, curves = calibrator_table(y_valid, y_test, n_boot=0)
+        cal = pd.read_csv(OUT / "p3_calibrators.csv")
+    else:
+        cal, curves = calibrator_table(y_valid, y_test)
+        cal.to_csv(OUT / "p3_calibrators.csv", index=False)
     cols = list(cal.columns)
     md += ["\n## Post-hoc calibration (fit on valid, test metrics; ECE 95% CI from 50 "
            "Poisson bootstrap replicates; seed 0)\n",
