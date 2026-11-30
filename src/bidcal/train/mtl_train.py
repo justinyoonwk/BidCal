@@ -26,26 +26,34 @@ STATS = paths.TABLES / "aliccp_stats.json"
 
 
 def load(split, frac=1.0, seed=0):
-    t = pq.read_table(paths.DATA / "aliccp" / f"{split}.parquet")
-    cat = [c for c in t.column_names if c.startswith("c_")]
-    den = [c for c in t.column_names if c.startswith("d_")]
-    n = t.num_rows
+    """Read one column at a time into preallocated arrays.
+
+    The first version read the whole arrow table and then copied it to numpy, peaking near
+    11GB for the train split; together with Windows commit limits this coincided with two WSL
+    VM crashes (SIGBUS in init). Column-wise reads keep the peak near the final array size.
+    """
+    f = pq.ParquetFile(paths.DATA / "aliccp" / f"{split}.parquet")
+    names = f.schema_arrow.names
+    cat = [c for c in names if c.startswith("c_")]
+    den = [c for c in names if c.startswith("d_")]
+    n = f.metadata.num_rows
     idx = None
     if frac < 1.0:
         rng = np.random.default_rng(seed)
         idx = np.sort(rng.choice(n, int(n * frac), replace=False))
-    ids = np.empty((n if idx is None else len(idx), len(cat)), dtype=np.int32)
+    m = n if idx is None else len(idx)
+
+    def col(c, dtype):
+        a = f.read(columns=[c]).column(0).to_numpy().astype(dtype, copy=False)
+        return a if idx is None else a[idx]
+
+    ids = np.empty((m, len(cat)), dtype=np.int32)
     for j, c in enumerate(cat):
-        a = t.column(c).to_numpy()
-        ids[:, j] = a if idx is None else a[idx]
-    dense = np.stack([t.column(c).to_numpy() if idx is None else t.column(c).to_numpy()[idx]
-                      for c in den], 1).astype(np.float32)
-    click = t.column("click").to_numpy().astype(np.float32)
-    buy = t.column("purchase").to_numpy().astype(np.float32)
-    if idx is not None:
-        click, buy = click[idx], buy[idx]
-    del t
-    return ids, dense, click, buy
+        ids[:, j] = col(c, np.int32)
+    dense = np.empty((m, len(den)), dtype=np.float32)
+    for j, c in enumerate(den):
+        dense[:, j] = col(c, np.float32)
+    return ids, dense, col("click", np.float32), col("purchase", np.float32)
 
 
 def field_dims():
