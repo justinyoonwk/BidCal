@@ -106,6 +106,25 @@ def calibrator_table(y_valid, y_test):
     return pd.DataFrame(rows), curves
 
 
+def seed_variance_table(y_valid, y_test):
+    """Calibration of the 3 DeepFM seeds before and after valid-fitted calibrators."""
+    rows = []
+    for seed in (0, 1, 2):
+        try:
+            pv, pt = load_pred("p2_main_deepfm", seed, "valid"), load_pred("p2_main_deepfm", seed, "test")
+        except FileNotFoundError:
+            continue
+        r = {"seed": seed}
+        for name, p in [("raw", pt)] + [(m, cls().fit(pv, y_valid)(pt)) for m, cls in CM.METHODS.items()]:
+            e = M.evaluate(y_test, p)
+            r[f"calib_{name}"] = e["calib"]
+            r[f"ece_{name}"] = e["ece"]
+            r[f"logloss_{name}"] = e["logloss"]
+            r[f"auc_{name}"] = e["auc"]
+        rows.append(r)
+    return pd.DataFrame(rows)
+
+
 def reliability_figure(curves):
     keys = [k for k in curves if k[1] in ("none", "platt", "isotonic", "downsample formula")]
     bases = list(dict.fromkeys(k[0] for k in keys))
@@ -191,6 +210,20 @@ def main():
            "| " + " | ".join(cols) + " |", "|" + "---|" * len(cols)]
     md += ["| " + " | ".join(str(r[c]) for c in cols) + " |" for _, r in cal.iterrows()]
     reliability_figure(curves)
+    sv = seed_variance_table(y_valid, y_test)
+    sv.to_csv(OUT / "p3_seed_variance.csv", index=False)
+    md += ["\n\n## Seed variance of calibration (DeepFM BCE, 3 seeds, test; calibrators "
+           "fitted on each seed's valid predictions)\n",
+           "| seed | " + " | ".join(f"calib {m}" for m in ["raw"] + list(CM.METHODS)) +
+           " | " + " | ".join(f"ECE {m}" for m in ["raw"] + list(CM.METHODS)) + " | AUC raw | AUC isotonic |",
+           "|" + "---|" * (3 + 2 * (1 + len(CM.METHODS)))]
+    for _, r in sv.iterrows():
+        md.append(f"| {int(r['seed'])} | " + " | ".join(f"{r['calib_' + m]:.3f}" for m in ["raw"] + list(CM.METHODS))
+                  + " | " + " | ".join(f"{r['ece_' + m]:.5f}" for m in ["raw"] + list(CM.METHODS))
+                  + f" | {r['auc_raw']:.4f} | {r['auc_isotonic']:.4f} |")
+    if len(sv) > 1:
+        md.append("| std | " + " | ".join(f"{sv['calib_' + m].std(ddof=1):.3f}" for m in ["raw"] + list(CM.METHODS))
+                  + " | " + " | ".join(f"{sv['ece_' + m].std(ddof=1):.5f}" for m in ["raw"] + list(CM.METHODS)) + " | | |")
     seg = segment_table(y_valid, y_test)
     md += ["\n\n## Segment calibration (DeepFM BCE seed 0, test; top values of selected fields; "
            "sorted by |log calib|)\n",

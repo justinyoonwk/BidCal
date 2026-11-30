@@ -68,7 +68,14 @@ def main(argv=None):
     ap.add_argument("--train-frac", type=float, default=1.0)
     ap.add_argument("--eval", default="val,test")
     ap.add_argument("--save-preds", action="store_true")
+    ap.add_argument("--skip-existing", action="store_true")
     args = ap.parse_args(argv)
+    if args.skip_existing:
+        todo = [x for x in args.seeds.split(",") if not (RUNS / args.tag / f"seed{x}.json").exists()]
+        if not todo:
+            print(f"[{args.tag}] all seeds exist, skipping", flush=True)
+            return
+        args.seeds = ",".join(todo)
 
     import tensorflow as tf
     from bidcal.models.mtl import MultiTask, loss_fn

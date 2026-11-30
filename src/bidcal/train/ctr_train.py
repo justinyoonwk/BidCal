@@ -149,11 +149,19 @@ def parse(argv=None):
     ap.add_argument("--no-dense", action="store_true")
     ap.add_argument("--n-boot", type=int, default=0)
     ap.add_argument("--log-every", type=int, default=1000)
+    ap.add_argument("--skip-existing", action="store_true")
     return ap.parse_args(argv)
 
 
 def main(argv=None):
     args = parse(argv)
+    seeds = [int(x) for x in args.seeds.split(",")]
+    if args.skip_existing:
+        seeds = [x for x in seeds if not (RUNS / args.tag / f"seed{x}.json").exists()]
+        if not seeds:
+            print(f"[{args.tag}] all seeds exist, skipping", flush=True)
+            return
+        args.seeds = ",".join(map(str, seeds))
     train_days = [int(d) for d in args.train_days.split(",")]
     eval_days = [int(d) for d in args.eval_days.split(",")]
     use_dense = not args.no_dense and args.model in ("lr", "dcnv2")

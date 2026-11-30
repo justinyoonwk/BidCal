@@ -2,7 +2,7 @@
 # Phase 2 experiment queue. Runs strictly one GPU job at a time.
 # Launch from Git Bash: bash scripts/bg.sh queue_p2 bash scripts/queue_p2.sh
 set -u
-T="python -m bidcal.train.ctr_train"
+T="python -m bidcal.train.ctr_train --skip-existing"
 run() { echo "=== $(date +%T) $*"; $T "$@" || echo "FAILED: $*"; }
 
 # --- learning-rate check on valid only (seed 0); test is not used for this choice
