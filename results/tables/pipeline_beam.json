@@ -1,0 +1,9 @@
+{
+ "day6_one_file": {
+  "rows": 1600746,
+  "seconds": 138.8,
+  "rows_per_sec": 11536.2,
+  "runner": "DirectRunner(multi_processing)",
+  "workers": 8
+ }
+}

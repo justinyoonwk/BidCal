@@ -78,7 +78,9 @@ def main():
     import pyarrow.parquet as pq
     n_in = sum(pq.ParquetFile(f).metadata.num_rows for f in glob.glob(args.input))
     t0 = time.time()
-    run(args.input, args.output, args.workers)
+    # import by module path so DoFns pickle by reference (not as __main__) for the workers
+    from bidcal.pipeline import beam_features as bf
+    bf.run(args.input, args.output, args.workers)
     dt = time.time() - t0
     info = {"rows": n_in, "seconds": round(dt, 1), "rows_per_sec": round(n_in / dt, 1),
             "runner": "DirectRunner(multi_processing)", "workers": args.workers}

@@ -1,0 +1,72 @@
+{
+ "tag": "p2_tune_deepfm_lr3e-4",
+ "seed": 0,
+ "args": {
+  "model": "deepfm",
+  "tag": "p2_tune_deepfm_lr3e-4",
+  "seeds": "0",
+  "dim": 16,
+  "n_cross": 3,
+  "hidden": [
+   400,
+   400,
+   400
+  ],
+  "buckets": 262144,
+  "loss": "bce",
+  "pos_weight": 1.0,
+  "gamma": 2.0,
+  "alpha": null,
+  "lr": 0.0003,
+  "l2": 0.0,
+  "dropout": 0.0,
+  "batch": 4096,
+  "epochs": 1,
+  "train_days": "0,1,2,3,4",
+  "eval_days": "5",
+  "train_frac": 1.0,
+  "neg_rate": 1.0,
+  "save_preds": false,
+  "save_model": null,
+  "no_dense": false,
+  "n_boot": 0,
+  "log_every": 1000,
+  "seed": 0
+ },
+ "fit": {
+  "train_seconds": 87.5,
+  "train_samples": 29687808,
+  "samples_per_sec": 339385.9,
+  "steps": 7248,
+  "loss_trace": [
+   0.11769862473011017,
+   0.13146409392356873,
+   0.13492287695407867,
+   0.1326414942741394,
+   0.12519386410713196,
+   0.12376806139945984,
+   0.11844244599342346
+  ]
+ },
+ "n_params": 45096565,
+ "train_rows": 29690315,
+ "train_pos_rate": 0.032399117946624756,
+ "env": {
+  "gpu": "NVIDIA GeForce RTX 3090",
+  "host": "DESKTOP-E0IJEHO",
+  "data_snapshot": 2809899979622304773,
+  "date": "2026-12-01 00:21",
+  "load_seconds": 48.6
+ },
+ "eval": {
+  "valid": {
+   "auc": 0.777845531721692,
+   "logloss": 0.13035756277898494,
+   "ne": 0.8789619928224842,
+   "ece": 0.006599229661254868,
+   "calib": 0.8057783331599223,
+   "n": 5390663,
+   "ctr": 0.033977824249076596
+  }
+ }
+}

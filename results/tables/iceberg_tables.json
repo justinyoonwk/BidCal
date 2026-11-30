@@ -1,6 +1,7 @@
 {
  "bidcal.criteo_raw": {
   "orphan_files_removed": 0,
+  "expired_data_files": 0,
   "bytes_before": 2282523667,
   "bytes_after": 2282523667,
   "live_files": 27,
@@ -12,6 +13,7 @@
  },
  "bidcal.criteo_vocab": {
   "orphan_files_removed": 0,
+  "expired_data_files": 0,
   "bytes_before": 5330711,
   "bytes_after": 5330711,
   "live_files": 14,
@@ -23,13 +25,13 @@
  },
  "bidcal.criteo_features": {
   "orphan_files_removed": 0,
+  "expired_data_files": 25,
   "bytes_before": 4342915013,
-  "bytes_after": 4342915013,
+  "bytes_after": 2172124069,
   "live_files": 27,
   "live_bytes": 2155234817,
   "rows": 42285050,
   "snapshots": [
-   "7189642599089414393",
    "2809899979622304773"
   ]
  }

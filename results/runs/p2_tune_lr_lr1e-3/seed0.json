@@ -1,0 +1,72 @@
+{
+ "tag": "p2_tune_lr_lr1e-3",
+ "seed": 0,
+ "args": {
+  "model": "lr",
+  "tag": "p2_tune_lr_lr1e-3",
+  "seeds": "0",
+  "dim": 16,
+  "n_cross": 3,
+  "hidden": [
+   400,
+   400,
+   400
+  ],
+  "buckets": 262144,
+  "loss": "bce",
+  "pos_weight": 1.0,
+  "gamma": 2.0,
+  "alpha": null,
+  "lr": 0.001,
+  "l2": 0.0,
+  "dropout": 0.0,
+  "batch": 4096,
+  "epochs": 1,
+  "train_days": "0,1,2,3,4",
+  "eval_days": "5",
+  "train_frac": 1.0,
+  "neg_rate": 1.0,
+  "save_preds": false,
+  "save_model": null,
+  "no_dense": false,
+  "n_boot": 0,
+  "log_every": 1000,
+  "seed": 0
+ },
+ "fit": {
+  "train_seconds": 36.5,
+  "train_samples": 29687808,
+  "samples_per_sec": 813870.3,
+  "steps": 7248,
+  "loss_trace": [
+   0.12003682553768158,
+   0.13082650303840637,
+   0.1355542093515396,
+   0.1341579109430313,
+   0.12642866373062134,
+   0.12500284612178802,
+   0.11937021464109421
+  ]
+ },
+ "n_params": 2619154,
+ "train_rows": 29690315,
+ "train_pos_rate": 0.032399117946624756,
+ "env": {
+  "gpu": "NVIDIA GeForce RTX 3090",
+  "host": "DESKTOP-E0IJEHO",
+  "data_snapshot": 2809899979622304773,
+  "date": "2026-12-01 00:17",
+  "load_seconds": 50.3
+ },
+ "eval": {
+  "valid": {
+   "auc": 0.7669151185194856,
+   "logloss": 0.13125493257577023,
+   "ne": 0.8850126885248762,
+   "ece": 0.002128118709995239,
+   "calib": 0.9449758756393724,
+   "n": 5390663,
+   "ctr": 0.033977824249076596
+  }
+ }
+}
