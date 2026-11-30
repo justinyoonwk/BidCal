@@ -82,7 +82,8 @@ def calibrator_table(y_valid, y_test):
     """Fit each calibrator on valid, evaluate on test, for several base predictors."""
     bases = {"DeepFM BCE": ("p2_main_deepfm", None),
              "DeepFM BCE, neg rate 0.1 (uncorrected)": ("p3_ds_0.1", 0.1),
-             "DeepFM weighted BCE (pos x30)": ("p2_loss_wbce30", None),
+             "DeepFM weighted BCE (pos x5)": ("p2_loss_wbce5", 1 / 5),
+             "DeepFM weighted BCE (pos x30)": ("p2_loss_wbce30", 1 / 30),
              "DeepFM focal (gamma 2)": ("p2_loss_focal2", None)}
     rows, curves = [], {}
     for name, (tag, rate) in bases.items():
@@ -91,6 +92,7 @@ def calibrator_table(y_valid, y_test):
         pv, pt = load_pred(tag, 0, "valid"), load_pred(tag, 0, "test")
         variants = {"none": pt}
         if rate is not None:
+            # positive weight k == negative rate 1/k in expectation, so the same formula applies
             variants["downsample formula"] = CM.downsample_correct(pt, rate)
         for mname, cls in CM.METHODS.items():
             variants[mname] = cls().fit(pv, y_valid)(pt)

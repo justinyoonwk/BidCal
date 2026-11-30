@@ -1,0 +1,78 @@
+{
+ "tag": "p2_abl_hash14",
+ "seed": 0,
+ "args": {
+  "model": "deepfm",
+  "tag": "p2_abl_hash14",
+  "seeds": "0",
+  "dim": 16,
+  "n_cross": 3,
+  "hidden": [
+   400,
+   400,
+   400
+  ],
+  "buckets": 16384,
+  "loss": "bce",
+  "pos_weight": 1.0,
+  "gamma": 2.0,
+  "alpha": null,
+  "lr": 0.0003,
+  "l2": 0.0,
+  "dropout": 0.0,
+  "batch": 4096,
+  "epochs": 1,
+  "train_days": "0,1,2,3,4",
+  "eval_days": "5,6",
+  "train_frac": 0.5,
+  "neg_rate": 1.0,
+  "save_preds": false,
+  "save_model": null,
+  "no_dense": false,
+  "n_boot": 0,
+  "log_every": 1000,
+  "skip_existing": true,
+  "seed": 0
+ },
+ "fit": {
+  "train_seconds": 24.7,
+  "train_samples": 14843904,
+  "samples_per_sec": 601224.3,
+  "steps": 3624,
+  "loss_trace": [
+   0.1316193789243698,
+   0.12076389789581299,
+   0.12319111078977585
+  ]
+ },
+ "n_params": 5267061,
+ "train_rows": 14845157,
+ "train_pos_rate": 0.03243165463209152,
+ "env": {
+  "gpu": "NVIDIA GeForce RTX 3090",
+  "host": "DESKTOP-E0IJEHO",
+  "data_snapshot": 2809899979622304773,
+  "date": "2026-12-01 01:23",
+  "load_seconds": 37.4
+ },
+ "eval": {
+  "valid": {
+   "auc": 0.7714690243009324,
+   "logloss": 0.1304098217272088,
+   "ne": 0.8793143592544306,
+   "ece": 0.0010388700187541578,
+   "calib": 1.017614031488588,
+   "n": 5390663,
+   "ctr": 0.033977824249076596
+  },
+  "test": {
+   "auc": 0.7733985382981021,
+   "logloss": 0.1234196044051833,
+   "ne": 0.8790897022817094,
+   "ece": 0.00228723944522141,
+   "calib": 1.0722913409962451,
+   "n": 7204072,
+   "ctr": 0.03163918961387393
+  }
+ }
+}
