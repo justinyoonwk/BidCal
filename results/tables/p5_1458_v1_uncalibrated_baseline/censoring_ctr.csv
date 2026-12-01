@@ -1,0 +1,3 @@
+train_set,train_rows,train_ctr,test_auc,test_logloss,test_calib,calib_q1 cheap,calib_q2,calib_q3,calib_q4 expensive
+all impressions,2635563,0.0007960348739288747,0.9601,0.00254,1.482,2.168,1.344,1.675,1.259
+won impressions only,1283925,0.000582588545512408,0.9574,0.00329,0.998,1.834,0.953,1.184,0.706

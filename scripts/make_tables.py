@@ -195,7 +195,8 @@ def p5():
            "Strategy parameters are tuned on the valid day (06-12) and applied to test "
            "(06-13..15). Prices in CNY (CPM fen / 1000 per impression). Single seed." + NL]
     for d in sorted(T.glob("p5_*")):
-        if not d.is_dir():
+        # *_v1_uncalibrated_baseline: first design (raw pCTR as baseline), kept for the record
+        if not d.is_dir() or "_v1_" in d.name:
             continue
         s = json.loads((d / "summary.json").read_text())
         ch = s["chosen_model"]
@@ -279,8 +280,14 @@ def p6():
     f = T / "p6_loadtest.json"
     if f.exists():
         for tag, v in json.loads(f.read_text()).items():
-            rows = [{k: (round(x, 2) if isinstance(x, float) else x) for k, x in r.items()}
-                    for r in v["levels"]]
+            rows = []
+            for r in v["levels"]:
+                r = {k: (round(x, 2) if isinstance(x, float) else x) for k, x in r.items()}
+                if r["errors"] > 0 or r["achieved_qps"] < 0.5 * r["target_qps"]:
+                    # saturated: requests queue until client timeout, percentiles meaningless
+                    for k in ("p50_ms", "p90_ms", "p99_ms"):
+                        r[k] = "saturated"
+                rows.append(r)
             out.append(NL + f"## Load test {tag} ({v['seconds_per_level']}s per level, "
                        f"{v['client']}, 127.0.0.1)" + NL)
             out.append(md(rows, list(rows[0].keys())))
