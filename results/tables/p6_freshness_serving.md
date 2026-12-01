@@ -102,6 +102,17 @@ Mean over eval days by staleness (eval days differ per row, so compare the delta
 | 1600 | 1 | 16000 | 5308 | 10692 | 0.3 | saturated | saturated | saturated |
 
 
+## Load test w4_b1_model_nodelay (10.0s per level, single asyncio process, 127.0.0.1)
+
+| target_qps | batch | sent | ok | errors | achieved_qps | p50_ms | p90_ms | p99_ms |
+|---|---|---|---|---|---|---|---|---|
+| 100 | 1 | 1000 | 1000 | 0 | 97.43 | 2.03 | 2.83 | 3.66 |
+| 200 | 1 | 2000 | 2000 | 0 | 197.39 | 2.08 | 3.06 | 3.86 |
+| 400 | 1 | 4000 | 4000 | 0 | 403.96 | 2.5 | 3.74 | 5.84 |
+| 800 | 1 | 8000 | 8000 | 0 | 102.2 | saturated | saturated | saturated |
+| 1600 | 1 | 16000 | 13299 | 2701 | 12.09 | saturated | saturated | saturated |
+
+
 ## Cost vs AUC (ONNX Runtime CPU latency; AUC from each run's test result; train_frac 0.5 rows are ablation runs)
 
 | tag | model | dim | n_cross | buckets | train_frac | n_params | onnx_mb | test_auc | p50_ms_b1 | p99_ms_b1 | p50_ms_b256 | p99_ms_b256 |
