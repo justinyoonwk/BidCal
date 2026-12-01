@@ -1,0 +1,17 @@
+{
+ "date": "2026-12-01 10:30",
+ "sequential_single_row_p50_ms": {
+  "workers1": {
+   "keep_alive": 1.435,
+   "new_connection": 5.39
+  },
+  "workers2": {
+   "keep_alive": 44.012,
+   "new_connection": 5.252
+  },
+  "workers4": {
+   "keep_alive": 44.006,
+   "new_connection": 5.418
+  }
+ }
+}

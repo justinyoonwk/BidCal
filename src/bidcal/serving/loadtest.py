@@ -61,7 +61,15 @@ async def level(client, rows, qps, seconds, timeout, batch):
             "p90_ms": float(np.percentile(a, 90)), "p99_ms": float(np.percentile(a, 99))}
 
 
-async def run(levels, seconds, timeout, batch):
+def save(tag, res, seconds):
+    out = paths.TABLES / "p6_loadtest.json"
+    log = json.loads(out.read_text()) if out.exists() else {}
+    log[tag] = {"levels": res, "seconds_per_level": seconds,
+                "date": time.strftime("%Y-%m-%d %H:%M"), "client": "single asyncio process"}
+    out.write_text(json.dumps(log, indent=1))
+
+
+async def run(levels, seconds, timeout, batch, tag):
     rows = [clean(r) for r in raw_rows(5000)]
     limits = httpx.Limits(max_connections=512, max_keepalive_connections=512)
     async with httpx.AsyncClient(limits=limits) as client:
@@ -72,6 +80,7 @@ async def run(levels, seconds, timeout, batch):
             r = await level(client, rows, q, seconds, timeout, batch)
             print(r, flush=True)
             out.append(r)
+            save(tag, out, seconds)  # after every level, so a hung high-load level loses nothing
         return out
 
 
@@ -83,11 +92,14 @@ def main():
     ap.add_argument("--timeout", type=float, default=2.0)
     ap.add_argument("--batch", type=int, default=1)
     ap.add_argument("--onnx", default="model.onnx")
+    ap.add_argument("--nodelay", action="store_true",
+                    help="server sets TCP_NODELAY (see bidcal.serving.nodelay)")
     args = ap.parse_args()
+    tag = (f"w{args.workers}_b{args.batch}_{args.onnx.replace('.onnx', '')}"
+           + ("_nodelay" if args.nodelay else ""))
     env = dict(os.environ, BIDCAL_ONNX=args.onnx, CUDA_VISIBLE_DEVICES="-1")
-    srv = subprocess.Popen([sys.executable, "-m", "uvicorn", "bidcal.serving.app:app",
-                            "--host", "127.0.0.1", "--port", "8008", "--workers",
-                            str(args.workers), "--log-level", "warning"], env=env)
+    srv = subprocess.Popen([sys.executable, "-m", "bidcal.serving.run_server", "--workers",
+                            str(args.workers)] + (["--nodelay"] if args.nodelay else []), env=env)
     try:
         for _ in range(120):
             try:
@@ -95,17 +107,11 @@ def main():
                     break
             except Exception:  # noqa: BLE001
                 time.sleep(1)
-        res = asyncio.run(run([int(q) for q in args.qps.split(",")], args.seconds,
-                              args.timeout, args.batch))
+        asyncio.run(run([int(q) for q in args.qps.split(",")], args.seconds,
+                        args.timeout, args.batch, tag))
     finally:
         srv.terminate()
         srv.wait(30)
-    tag = f"w{args.workers}_b{args.batch}_{args.onnx.replace('.onnx', '')}"
-    out = paths.TABLES / "p6_loadtest.json"
-    log = json.loads(out.read_text()) if out.exists() else {}
-    log[tag] = {"levels": res, "seconds_per_level": args.seconds,
-                "date": time.strftime("%Y-%m-%d %H:%M"), "client": "single asyncio process"}
-    out.write_text(json.dumps(log, indent=1))
 
 
 if __name__ == "__main__":

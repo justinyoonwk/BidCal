@@ -1,0 +1,5 @@
+{
+ "cpu_threads": 16,
+ "date": "2026-12-01 04:41",
+ "note": "WSL2, CPU only, single process, onnxruntime default threads"
+}

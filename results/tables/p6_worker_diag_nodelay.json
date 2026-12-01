@@ -1,0 +1,10 @@
+{
+ "date": "2026-12-01 10:36",
+ "note": "sequential keep-alive single-row p50 ms; client TCP_NODELAY alone did not change it (workers4 44.0 ms with and without)",
+ "keep_alive_p50_ms": {
+  "workers1_default": 1.343,
+  "workers1_server_nodelay": 1.368,
+  "workers4_default": 44.001,
+  "workers4_server_nodelay": 1.384
+ }
+}
