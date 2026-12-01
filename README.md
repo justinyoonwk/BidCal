@@ -109,4 +109,3 @@ bash scripts/run.sh bash scripts/queue_serving.sh
 bash scripts/run.sh python -m bidcal.serving.loadtest --workers 4 --nodelay
 ```
 
-문서: `PLAN.md`(계획), `DECISIONS.md`(판단 기록), `IMPLEMENTATION.md`(설계와 실패), `LEARNING.md`(개념 질문과 이 프로젝트 수치), `PROGRESS.md`(진행 보고).

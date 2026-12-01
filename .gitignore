@@ -33,3 +33,11 @@ __pycache__/
 .pytest_cache/
 .ipynb_checkpoints/
 .venv/
+
+# local-only docs (kept on disk, not published)
+DECISIONS.md
+IMPLEMENTATION.md
+LEARNING.md
+PLAN.md
+PROGRESS.md
+REPORT.md
