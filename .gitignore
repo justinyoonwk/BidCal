@@ -3,10 +3,10 @@
 *.env
 
 # data, intermediate files, checkpoints
-data/
+/data/
 warehouse/
 checkpoints/
-models/
+/models/
 *.parquet
 *.npy
 *.npz
