@@ -81,7 +81,7 @@ def stage_features(spark):
 def stage_export(spark):
     """Record the current Iceberg snapshot's data files per day (no copy is written).
 
-    Training reads these parquet files directly with pyarrow (bidcal.data.criteo_loader), so
+    Training reads these parquet files directly with pyarrow (bidcal.data.criteo), so
     the model always trains on a pinned Iceberg snapshot without a second 10GB numpy copy.
     """
     import pyarrow.parquet as pq

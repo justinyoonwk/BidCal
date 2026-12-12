@@ -3,7 +3,7 @@
 Every backend (PySpark batch pipeline, Apache Beam pipeline, online serving) imports the
 constants and rules from this module. `transform_row` is the reference implementation in
 pure Python; `bidcal.pipeline.spark_features` builds equivalent Spark column expressions
-from the same constants, and `tests/test_skew.py` checks that both produce identical ids.
+from the same constants, and `tests/test_criteo_spec.py` checks that both produce identical ids.
 
 Output per row
 --------------
